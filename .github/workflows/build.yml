@@ -15,6 +15,7 @@ jobs:
       - run: unzip FreeADB-source.zip -d app
       - run: |
           sed -i 's/files(dir: String) = run/files(dir: String): Unit = run/' app/src/main/java/app/freeadb/MainActivity.kt
+          echo "android { packaging { resources { excludes += 'META-INF/**' } } }" >> app/build.gradle
       - run: gradle -p app assembleDebug
       - uses: actions/upload-artifact@v4
         with:
